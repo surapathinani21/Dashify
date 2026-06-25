@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        .container {
+            border: 1px solid;
+            width: 400px;
+            height: 300px;
+            margin-top: 250px;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 20px;
+        }
+
+        h2 {
+            color: orangered;
+        }
+
+        button {
+            color: white;
+            background-color: orangered;
+            border: 1px solid black;
+            border-radius: 2px;
+            padding: 5px;
+        }
+
+        h2 {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        body {
+            background-image: url(https://st3.depositphotos.com/1755195/32008/i/450/depositphotos_320081786-stock-photo-light-blue-background-with-area.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+
+        }
+        .top{
+         
+            color: orangered;
+            font-size: 40px;
+            padding: 8px;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+        }
+        input{
+            padding: 5px;
+        }
+         #lock{
+            position: absolute;
+            transform: translateY(-45px);
+            margin-left: 134px;
+        }
+        #mai{
+          position: absolute;
+            transform: translateY(-40px);
+            margin-left: 150px;   
+        }
+    </style>
+</head>
+<body>
+    <div class="top">
+        WESTUD
+    </div>
+    <center>
+        <div class="container">
+            <h2> LOG IN</h2>
+           <form action="#">
+            <input type="text" id="user" placeholder="User name "><br><br>
+                             <img id="mai" src="/images/gmail_888853.png" width="12px" alt="">
+            <input type="text" id="pass" placeholder="passward" ><br><br>
+            <img id="lock" src="/images/lock.png" alt="" width="12px" >
+           <a href=""> forget passward ?</a>  <br><br>
+           <a href="/login projt/project4.html">don't have account</a>  <br> <br>
+            <button id="sig" > Sign in</button>
+          </form>
+
+
+
+        </div>
+    </center>
+    <script>
+        let prevet = document.getElementById('sig');
+
+       prevet.addEventListener("click", (e) =>{
+           e.preventDefault();
+
+            let user = document.getElementById('user').value ;
+            let pass = document.getElementById('pass').value;
+            
+            if(user && pass){
+
+                let localst = localStorage.getItem("userdetails");
+
+                if(localst){
+                    localst = JSON.parse(localst);
+                }
+                if (user === localst.email && pass === localst.password){
+                    
+                    window.location.href="project1.html"
+
+                }else{
+                    alert("login details are wrong");
+
+                }
+            }else{
+                alert("please signup first")
+            }
+        })
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+    <style>
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       .link{
+        display: flex;
+        gap: 100px;
+        list-style: none;
+        font-size: 25px;
+
+       }
+       .link :hover{
+        color: rgb(170, 49, 49);
+       }
+       a{
+        text-decoration: none;
+        color: white;
+       }
+       .navi{
+        display: flex;
+        gap: 10px;
+       }
+       body{
+        background-image: url(/images/cover2.jpg) ;
+        background-repeat: no-repeat;
+         background-size: cover;
+       }
+       .hi{
+        font-size: 35px;
+       }
+       .loge{
+        padding: 10px;
+        background-color: rgb(112, 38, 30);
+        color: white;
+        font-size: 15px;
+        width: 100px;
+       }
+       .log{
+        border: 2px solid black;
+        display: grid;
+        grid-template-columns: repeat(2,330px);
+        width: 100px;
+        align-items: center;
+        margin-top: 200px;
+        color: black;
+        background: white;
+        font-size: 20px;
+        margin-left: 400px;
+       }
+    .a2{
+        color: black;
+    }
+    .bu2{
+        width: 80px;
+        padding: 10px;
+        color:black;
+        background-color: white;
+    }
+    .in1{
+        padding: 10px;
+        font-size: 15px;
+    }
+    .log2{
+        margin-bottom: 10px;
+        margin-left: 70px;
+        align-items: center;
+    }
+    
+    
+
+   /* .log{
+        opacity: 1;
+      pointer-events: none;
+      
+    }
+    .log.show{
+        pointer-events: auto;
+        opacity: 1;
+
+    }*/
+    .in4{
+       padding: 20px;
+       height: 20px;
+       width: 100px;
+       text-align: center;
+       font-family: Georgia, 'Times New Roman', Times, serif;
+       color: white;
+       background-color: rgb(200, 58, 58);
+       font-size: 17px;
+    }
+    h2{
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .a3{
+        color: black;
+    }
+    .place{
+         height: 400px;
+        width: 400px;
+        background-color: white;
+        margin-left: 500px;
+        margin-top: 30px;
+        border: 1px solid rgb(168, 48, 48);
+        border-radius: 20px;
+    }
+    #note li{
+        color: rgb(84, 29, 29);
+        font-family: 'Times New Roman', Times, serif;
+        padding: 10px;
+        font-size: 18px;
+        text-decoration: none;
+        font-weight: 20px;
+
+    }
+    input{
+        padding: 10px;
+        border: 1px solid black;
+        border-radius: 5px;
+        margin-left: 60px;
+        margin-top: 20px;
+        
+    }
+    #ad{
+        padding: 10px;
+        height: 30px;
+        text-align: center;
+        background-color: brown;
+        color: white;
+        font-size: 18px;
+        border-radius: 5px;
+        padding-bottom: 30px;
+        
+    }
+    .deleted{
+        margin-left: 9px;
+        color: red;
+        background-color: white;
+        font-size: 15px;
+        border-radius: 5px;
+        position: absolute;
+        float: right;
+    }
+    .deleted :hover{
+        color: red;
+    }
+   
+    
+     </style>
+
+       
+</head>
+<body>
+   
+     
+     <div class="place">
+        <input type="text" id="inp" placeholder="type something">
+      <button id="ad"> Add</button>
+         
+     
+     
+        <ol id="note">
+
+        </ol>
+
+
+
+    </div> <br>
+   
+    
+
+      
+    
+    <script>
+       
+         let ad = document.getElementById('ad');
+    let note = document.getElementById('note');
+
+
+    ad.addEventListener("click",() =>{
+        let inp = document.getElementById('inp').value;
+         let task = inp.trim();
+        let li = document.createElement('li');
+        li.textContent = inp;
+        note.appendChild(li);  
+        
+        let del = document.createElement('button')
+        del.textContent = 'delete';
+        del.className = 'deleted';
+
+        del.addEventListener('click',()=>{
+          
+            note.removeChild(li)
+
+        })
+       li.appendChild(del)
+      
+    })
+        
+    </script>
+</body> 
+</html>

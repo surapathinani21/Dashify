@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+    <style>
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       .link{
+        display: flex;
+        gap: 100px;
+        list-style: none;
+        font-size: 25px;
+
+       }
+       .link :hover{
+        color: rgb(170, 49, 49);
+       }
+       a{
+        text-decoration: none;
+        color: white;
+       }
+       .navi{
+        display: flex;
+        gap: 10px;
+       }
+       body{
+        background-image: url(/images/cover2.jpg) ;
+        background-repeat: no-repeat;
+         background-size: cover;
+       }
+       .hi{
+        font-size: 35px;
+       }
+       .log{
+        padding: 10px;
+        background-color: rgb(112, 38, 30);
+        color: white;
+        font-size: 15px;
+        width: 100px;
+       }
+       .tab{
+        width: 600px;
+        height: 500px;
+        background-color: white;
+        overflow-y: scroll;
+       }
+       .tab::-webkit-scrollbar{
+        background-color: transparent;
+        border-radius: 10px;
+       }
+       th{
+        font-size: 25px;
+       }
+     
+     
+     
+   
+
+    
+    </style>
+</head>
+<body>
+    <
+
+   <center> <div class="tab" >
+         <table id="tableus"   cellspacing="50px"  >
+            <thead >
+                <th>Name</th>
+                <th>lname</th>
+                <th> details</th>
+
+                <tbody id="bodye">
+
+                </tbody>
+
+            </thead>
+         </table>
+        </center>
+
+    </div>
+    
+    <script>
+        fetch('https://dummyjson.com/users')
+        .then((res) => res.json() )
+        .then((data) => {
+          const users = data.users;
+         // console.log(usd);
+
+          let datatab = '';
+          users.forEach((usdi) => {
+           // console.log(usdi);
+           datatab +=`
+           <tr>
+            <td>${usdi.firstName}</td>
+            <td>${usdi.lastName}</td>
+           <td> <button> click </button></td>
+            
+            </tr>
+           ` 
+           document.getElementById('bodye').innerHTML = datatab;
+          
+        })
+        })
+       
+
+        
+    </script>
+   
+
+
+
+
+    
+
+    
+</body>

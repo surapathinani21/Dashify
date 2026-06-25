@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+    <style>
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       .link{
+        display: flex;
+        gap: 100px;
+        list-style: none;
+        font-size: 25px;
+
+       }
+       .link :hover{
+        color: rgb(170, 49, 49);
+       }
+       a{
+        text-decoration: none;
+        color: white;
+       }
+       .navi{
+        display: flex;
+        gap: 10px;
+       }
+       body{
+        background-image: url(/images/cover2.jpg) ;
+        background-repeat: no-repeat;
+         background-size: cover;
+       }
+       .hi{
+        font-size: 35px;
+       }
+       .log{
+        padding: 10px;
+        background-color: rgb(112, 38, 30);
+        color: white;
+        font-size: 15px;
+        width: 100px;
+       }
+      .signup{
+        border: 2px solid black;
+        display: grid;
+        grid-template-columns: repeat(2,330px);
+        width: 680px;
+        height: 400px;
+        align-items: center;
+        margin-top: 200px;
+        color: black;
+        background: white;
+        font-size: 20px;
+        margin-left: 400px;
+       }
+    .logsp2{
+        background-color: white;
+        display: flex;
+        margin-left: 80px;
+        
+
+    }
+    .in1{
+        padding: 10px;
+        font-size: 15px;
+    }
+     .cr{
+        padding: 20px;
+        height: 15px;
+        text-align: center;
+        align-items: center;
+        font-size: 18px;
+        width: 170px;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    .place{
+         height: 400px;
+        width: 900px;
+        background-color: white;
+        margin-left: 300px;
+        margin-top: 100px;
+        border: 1px solid white;
+        border-radius: 20px;
+    }
+    #note li{
+        color: rgb(84, 29, 29);
+        font-family: 'Times New Roman', Times, serif;
+        padding: 10px;
+        font-size: 18px;
+        text-decoration: none;
+        font-weight: 20px;
+
+    }
+    input{
+        padding: 10px;
+        border: 1px solid black;
+        border-radius: 20px;
+        margin-left: 600px;
+    }
+    #ad{
+        padding: 10px;
+        height: 30px;
+        text-align: center;
+        background-color: brown;
+        color: white;
+        font-size: 18px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+
+    
+    </style>
+</head>
+<body>
+    
+    
+    <div class="place">
+         
+     
+     
+        <ol id="note">
+
+        </ol>
+
+
+
+    </div> <br>
+    <input type="text" id="inp" placeholder="type something">
+      <button id="ad"> Add</button>
+    
+    
+    
+        
+
+    <script>
+    let ad = document.getElementById('ad');
+    let note = document.getElementById('note');
+
+
+    ad.addEventListener("click",() =>{
+        let inp = document.getElementById('inp').value;
+         let task = inp.trim();
+        let li = document.createElement('li');
+        li.textContent = inp;
+        note.appendChild(li);    
+        document.getElementById('inp').value = "";
+    })
+
+
+
+    
+    </script>
+    
+</body>
+</html

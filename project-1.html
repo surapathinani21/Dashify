@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        .container {
+            border: 1px solid;
+            width: 400px;
+            height: 300px;
+            margin-top: 150px;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 20px;
+            padding-bottom: 40px;
+        }
+
+        h2 {
+            color: orangered;
+        }
+
+        button {
+            color: white;
+            background-color: orangered;
+            border: 1px solid black;
+            border-radius: 2px;
+            padding: 5px;
+            font-size: 16px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        body {
+            background-image: url(https://st3.depositphotos.com/1755195/32008/i/450/depositphotos_320081786-stock-photo-light-blue-background-with-area.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+
+        }
+        .top{
+         
+            color: orangered;
+            font-size: 40px;
+            padding: 8px;
+        }
+        h2{
+            margin-bottom: 20px;
+        }
+        form{
+            margin-bottom: 10px;
+        }
+       #us{
+            position: absolute;
+            transform: translateY(-40px);
+            margin-left: 150px;
+        }
+        #lock{
+            position: absolute;
+            transform: translateY(-60px);
+            margin-left: 128px;
+        }
+        #mai{
+          position: absolute;
+            transform: translateY(-38px);
+            margin-left: 150px;   
+        }
+        #have{
+            text-decoration: none;
+            color: black;
+
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="top">
+        WESTUD
+    </div>
+    <center>
+        <div class="container">
+            <h2> SIGN UP</h2><br>
+            <form action="#">
+                <input type="text" id="in1" placeholder="User name"><br><br>
+                <img id="us" src="/images/user.png" alt="" width="12px" >
+            <input type="email" id="in2" placeholder="Email"><br><br>
+                 <img id="mai" src="/images/gmail_888853.png" width="12px" alt="">
+            <input type="password" id="in3" placeholder="password"><br><br><br>
+            <img id="lock" src="/images/lock.png" alt="" width="12px" >
+            <button id="cr"> create account</button> <br> 
+            <a href="/login projt/project3.html
+            " id="have">have account</a>
+          </form>
+
+
+
+        </div>
+    </center>
+    <script>
+        let signu = document.getElementById('cr');
+let userdetails =  [];
+signu.addEventListener("click", (e) => {
+    e.preventDefault(); // Prevent form from submitting
+
+    let user = document.getElementById("in1").value;
+    let usemail = document.getElementById("in2").value;
+    let pass = document.getElementById("in3").value;
+
+    if (user && usemail && pass) {
+        let userdetails = { name: user, email: usemail, password: pass }; // fixed key
+        localStorage.setItem("userdetails", JSON.stringify(userdetails));
+
+       // userdetails.push({user,usemail,pass });
+       // localStorage.setItem("userdetails", JSON.stringify(userdetails));
+
+        // Redirect only after successful validation
+        window.location.href = "project3.html";
+    } else {
+        alert("Please enter the details");
+    }
+});
+
+    </script>
+</body>
+</html>
